@@ -1,0 +1,37 @@
+name: kursevi
+
+services:
+  web:
+    build: .
+    image: kursevi-web
+    container_name: kursevi-app
+    # ZAHTEV 2: env fajl
+    ports:
+      - "3000:3000"
+    # ZAHTEV 2: mreža i tri volumena (kod, node_modules, .next)
+    depends_on:
+      database:
+        condition: service_healthy
+
+  database:
+    image: postgres:17
+    container_name: kursevi-baza
+    env_file:
+      - ./env/database.env
+    networks:
+      - kursevi-mreza
+    volumes:
+      - kursevi-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U student -d kursevi"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+networks:
+  kursevi-mreza:
+    # ZAHTEV 2: eksplicitno ime mreže
+    driver: bridge
+
+volumes:
+  kursevi-pgdata:
