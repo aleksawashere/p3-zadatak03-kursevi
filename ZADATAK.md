@@ -11,7 +11,7 @@ Vaš zadatak je da aplikaciji dodate **kurseve** – sa pregledom, filtriranjem 
 ## Projekat
 
 - Sve komande se pokreću iz root direktorijuma projekta.
-- Mesta za dopunu su u fajlovima označena komentarom `ZAHTEV n`. Kod se samo dopisuje ispod tih komentara.
+- Mesta za dopunu su u fajlovima označena komentarom `ZAHTEV n`. Novi fajlovi se prave na putanjama navedenim u zahtevima.
 - Imena (projekat, image, kontejneri, mreža, volumen, baza) su već zadata u fajlovima i ne menjaju se.
 - Korisnik, lozinka i ime baze su u `env/database.env`, a adresa baze i adresa servera (`API_URL`) u `env/web.env`.
 
@@ -25,7 +25,7 @@ Dopuniti `Dockerfile` na mestima označenim komentarima.
 - Ostatak projekta se kopira tek posle instalacije paketa.
 - Dokumentovati da aplikacija radi na portu **3000**.
 
-U root-u aplikacije dopuniti fajl `.dockerignore`, koji iz kopiranja u image isključuje bar `node_modules` i `.next`.
+U root-u aplikacije napraviti fajl `.dockerignore`, koji iz kopiranja u image isključuje bar `node_modules` i `.next`.
 
 Image se pravi pod imenom `kursevi-web`.
 
@@ -39,7 +39,7 @@ Dopuniti servis `web` i mrežu u `compose.yaml`, na mestima označenim komentari
 
 ### Zahtev 3 – Šema i migracija (5 poena)
 
-U `src/db/schema.ts` dopuniti tabelu `courses`. Svaki kurs drži jedan nastavnik.
+U `src/db/schema.ts` dodati tabelu `courses`. Svaki kurs drži jedan nastavnik.
 
 | Polje u kodu | Kolona u bazi | Tip i pravila |
 |---|---|---|
@@ -63,7 +63,7 @@ Za novu tabelu generisati i primeniti migraciju. Migracija se pokreće **u konte
 
 ### Zahtev 5 – Komponenta i props (5 poena)
 
-Dopuniti komponentu `CourseCard` (`src/components/CourseCard.tsx`) koja prima props `title`, `espb`, `teacher` i `active`. Komponenta prikazuje naslov kursa, ime nastavnika i broj bodova u obliku `<espb> ESPB` (npr. `6 ESPB`). Oznaka **Neaktivan** se prikazuje samo kada kurs nije aktivan.
+Napraviti komponentu `CourseCard` (`src/components/CourseCard.tsx`) koja prima props `title`, `espb`, `teacher` i `active`. Komponenta prikazuje naslov kursa, ime nastavnika i broj bodova u obliku `<espb> ESPB` (npr. `6 ESPB`). Oznaka **Neaktivan** se prikazuje samo kada kurs nije aktivan.
 
 Stranica `/kursevi` prikazuje svaki kurs ovom komponentom.
 
