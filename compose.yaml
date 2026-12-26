@@ -5,12 +5,10 @@ services:
     build: .
     image: kursevi-web
     container_name: kursevi-app
-    # ZAHTEV 2: env fajl
     env_file:
       - ./env/web.env
     ports:
       - "3000:3000"
-    # ZAHTEV 2: mreža i tri volumena (kod, node_modules, .next)
     networks:
       - kursevi-mreza
     volumes:
@@ -38,7 +36,6 @@ services:
 
 networks:
   kursevi-mreza:
-    # ZAHTEV 2: eksplicitno ime mreže
     name: kursevi-mreza
     driver: bridge
 
