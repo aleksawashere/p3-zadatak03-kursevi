@@ -330,6 +330,7 @@ s += 0.15 if any('CREATE TABLE "courses"' in read(f) for f in glob.glob("src/db/
 cols = db_columns(DB, DBNAME, "courses")
 s += 0.3 if {"id", "title", "espb", "active", "teacher_id", "created_at"} <= cols else 0
 s += 0.15 if db_fk(DB, DBNAME, "courses", "teachers") else 0
+if "teacher_id" not in cols: s = 0.0
 setp(3, s, "tabela courses (title 200, espb, active true, teacher_id → teachers), migracija, tabela u bazi")
 
 # 4 – rute (POST i GET sa filterom) i stranica
@@ -356,7 +357,7 @@ setp(4, s, "POST /api/courses (201 / 400), GET /api/courses sa nastavnikom i fil
 # 5 – komponenta
 s = 0.0
 comp = read("src/components/CourseCard.tsx")
-s += 0.15 if re.search(r"export\s+default\s+function\s+CourseCard", comp) else 0
+s += 0.15 if re.search(r"export\s+default\s+function\s+CourseCard", comp) and "props." in comp or re.search(r"\(\s*\{", comp) else 0
 s += 0.2 if all(re.search(rf"\b{p}\s*\??\s*:", comp) for p in ("title", "espb", "teacher", "active")) else 0
 page = read("src/app/kursevi/page.tsx")
 s += 0.25 if re.search(r"import\s+CourseCard\s+from", page) and re.search(r"<CourseCard\b[^>]*(active=|\{\.\.\.)", page, re.S) else 0
