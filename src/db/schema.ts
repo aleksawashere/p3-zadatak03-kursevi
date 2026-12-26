@@ -7,9 +7,10 @@ export const teachers = pgTable("teachers", {
     createdAt: timestamp("created_at").defaultNow(),
 });
 
-// kursevi – svaki kurs drži jedan nastavnik
+// courses: tabela za zahtev 3
 export const courses = pgTable("courses", {
     id: uuid().primaryKey().defaultRandom(),
+    // ZAHTEV 3: kolone title, espb, active, teacherId i createdAt
     title: varchar({ length: 200 }).notNull(),
     espb: integer().notNull(),
     active: boolean().default(true).notNull(),

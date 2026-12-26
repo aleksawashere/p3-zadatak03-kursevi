@@ -1,4 +1,3 @@
+# ZAHTEV 1: isključiti node_modules i .next
 node_modules
 .next
-.env
-.git
